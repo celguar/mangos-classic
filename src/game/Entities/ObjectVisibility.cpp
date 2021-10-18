@@ -68,7 +68,7 @@ float VisibilityData::GetVisibilityDistance() const
     if (IsVisibilityOverridden())
         return m_visibilityDistanceOverride;
     else
-        return m_owner->GetMap()->GetVisibilityDistance();
+        return m_owner->GetMap() ? m_owner->GetMap()->GetVisibilityDistance() : DEFAULT_VISIBILITY_DISTANCE;
 }
 
 float VisibilityData::GetVisibilityDistanceFor(WorldObject* obj) const
