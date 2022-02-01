@@ -44,8 +44,6 @@ VisibilityData::VisibilityData(WorldObject* owner) : m_visibilityDistanceOverrid
 void VisibilityData::SetVisibilityDistanceOverride(VisibilityDistanceType type)
 {
     MANGOS_ASSERT(type < VisibilityDistanceType::Max);
-    if (m_owner->IsPlayer())
-        return;
 
     float oldVisiblity = m_visibilityDistanceOverride;
     m_visibilityDistanceOverride = VisibilityDistances[AsUnderlyingType(type)];

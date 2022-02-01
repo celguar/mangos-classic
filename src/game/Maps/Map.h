@@ -162,7 +162,13 @@ class Map : public GridRefManager<NGridType>
         void VisitNearbyCellsOf(WorldObject* obj, TypeContainerVisitor<MaNGOS::ObjectUpdater, GridTypeMapContainer> &gridVisitor, TypeContainerVisitor<MaNGOS::ObjectUpdater, WorldTypeMapContainer> &worldVisitor);
         virtual void Update(const uint32&);
 
+<<<<<<< HEAD
         uint64 PerformObjectUpdate(uint32 t_diff, WorldObjectUnSet& objToUpdate);
+=======
+#ifdef ENABLE_PLAYERBOTS
+        bool HasRealPlayers() { return hasRealPlayers; }
+#endif
+>>>>>>> b80420cfb (Ike3 playerbots module)
 
         void MessageBroadcast(Player const*, WorldPacket const&, bool to_self);
         void MessageBroadcast(WorldObject const*, WorldPacket const&);
@@ -423,6 +429,27 @@ class Map : public GridRefManager<NGridType>
         bool HasActiveZones() { return !m_activeZones.empty(); }
         bool HasActiveZone(uint32 zoneId) { return find(m_activeZones.begin(), m_activeZones.end(), zoneId) != m_activeZones.end(); }
 #endif
+
+        //Start Solocraft Functions
+        bool SoloCraftDebuffEnable = 1;
+        float SoloCraftSpellMult = 1.0;
+        float SoloCraftStatsMult = 100.0;
+        uint32 SolocraftLevelDiff = 1;
+        std::map<uint32, float> _unitDifficulty;
+        std::unordered_map<uint32, uint32> dungeons;
+        std::unordered_map<uint32, float> diff_Multiplier;
+        uint32 SolocraftDungeonLevel = 1;
+        float D5 = 1.0;
+        float D25 = 1.0;
+        float D40 = 1.0;
+
+        int CalculateDifficulty(Map* map, Player* /*player*/);
+        int CalculateDungeonLevel(Map* map, Player* /*player*/);
+        int GetNumInGroup(Player* player);
+        void ApplyBuffs(Player* player, Map* map, float difficulty, int dunLevel, int numInGroup);
+        float GetGroupDifficulty(Player* player);
+        void ClearBuffs(Player* player, Map* map);
+        //End Solocraft Functions
 
         bool IsUpdateObjectTick() const;
         bool IsStealthTick() const;
