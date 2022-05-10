@@ -69,6 +69,13 @@ void WorldSession::HandleMoveWorldportAckOpcode()
 
     // get the destination map entry, not the current one, this will fix homebind and reset greeting
     MapEntry const* mEntry = sMapStore.LookupEntry(loc.mapid);
+
+    // stop if continent crashed
+    if (mEntry->IsContinent() && sMapMgr.IsContinentCrashed(mEntry->MapID))
+    {
+        GetPlayer()->SetSemaphoreTeleportFar(false);
+        return;
+    }
     
     // the player is outside the world: sending it back is a far teleport, which needs no map
     auto returnHomeFunc = [player = GetPlayer(), old_loc]()
