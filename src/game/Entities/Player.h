@@ -2085,6 +2085,8 @@ class Player : public Unit
         void SetFlyMode(bool on) { m_flyMode = on; }
         bool IsSwimming() const { return m_movementInfo.HasMovementFlag(MOVEFLAG_SWIMMING); }
 
+        void SetCanFly(bool enable) override;
+
         void UpdateClientControl(Unit const* target, bool enabled, bool forced = false) const;
 
         void SetMover(Unit* target) { m_mover = target ? target : this; }

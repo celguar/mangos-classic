@@ -5488,6 +5488,9 @@ bool ChatHandler::HandleGMFlyCommand(char* args)
     }
 
     target->SetCanFly(value);
+    if (value)
+        SendSysMessage("WARNING: Do not jump or flying mode will be removed.");
+
     PSendSysMessage(LANG_COMMAND_FLYMODE_STATUS, GetNameLink(target).c_str(), args);
     return true;
 }
