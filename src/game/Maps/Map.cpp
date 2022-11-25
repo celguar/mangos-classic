@@ -1212,6 +1212,11 @@ void Map::Update(const uint32& t_diff)
         // If player is using far sight, visit that object too
         if (WorldObject* viewPoint = GetWorldObject(player->GetFarSightGuid()))
             VisitNearbyCellsOf(viewPoint, grid_object_update, world_object_update);
+
+#ifdef ENABLE_PLAYERBOTS
+        if (!player->isRealPlayer())
+            player->GetVisibilityData().SetVisibilityDistanceOverride(VisibilityDistanceType::Normal);
+#endif
     }
 
 #ifdef ENABLE_PLAYERBOTS
