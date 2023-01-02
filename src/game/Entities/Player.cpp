@@ -64,6 +64,7 @@
 #include "World/WorldState.h"
 #include "Anticheat/Anticheat.hpp"
 #include "AI/ScriptDevAI/scripts/custom/Transmogrification.h"
+#include "AI/ScriptDevAI/scripts/custom/Transmogrification.cpp"
 
 #ifdef ENABLE_PLAYERBOTS
 #include "playerbot/playerbot.h"
