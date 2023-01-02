@@ -63,8 +63,11 @@
 #include "Loot/LootMgr.h"
 #include "World/WorldState.h"
 #include "Anticheat/Anticheat.hpp"
+#ifdef _WIN32
 #include "AI/ScriptDevAI/scripts/custom/Transmogrification.h"
+#else
 #include "AI/ScriptDevAI/scripts/custom/Transmogrification.cpp"
+#endif
 
 #ifdef ENABLE_PLAYERBOTS
 #include "playerbot/playerbot.h"
