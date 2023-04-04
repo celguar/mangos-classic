@@ -939,7 +939,6 @@ void GroupLootRoll::Finish(RollVoteMap::const_iterator& winnerItr)
         Player* plr = m_loot->m_lootTarget->GetMap()->GetPlayer(winnerItr->first);
         if (plr && plr->GetSession())
         {
-            m_loot->SendItem(plr, m_itemSlot);
             InventoryResult msg = m_loot->SendItem(plr, m_itemSlot);
 
 #ifdef USE_ACHIEVEMENTS
