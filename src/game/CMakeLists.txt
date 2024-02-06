@@ -52,7 +52,7 @@ if(NOT BUILD_PLAYERBOTS)
 endif()
 
 if(NOT BUILD_IMMERSIVE)
-  # exclude Mangosbots folder
+  # exclude Immersive folder
   set (EXCLUDE_DIR "Immersive/")
   foreach (TMP_PATH ${LIBRARY_SRCS})
       string (FIND ${TMP_PATH} ${EXCLUDE_DIR} EXCLUDE_DIR_FOUND)
@@ -63,8 +63,19 @@ if(NOT BUILD_IMMERSIVE)
 endif()
 
 if(NOT BUILD_ACHIEVEMENTS)
-  # exclude achievement files
+  # exclude Achievement folder
   set (EXCLUDE_DIR "Achievements/")
+  foreach (TMP_PATH ${LIBRARY_SRCS})
+      string (FIND ${TMP_PATH} ${EXCLUDE_DIR} EXCLUDE_DIR_FOUND)
+      if (NOT ${EXCLUDE_DIR_FOUND} EQUAL -1)
+          list(REMOVE_ITEM LIBRARY_SRCS ${TMP_PATH})
+      endif ()
+  endforeach()
+endif()
+
+if(NOT BUILD_HARDCORE)
+  # exclude Hardcore folder
+  set (EXCLUDE_DIR "Hardcore/")
   foreach (TMP_PATH ${LIBRARY_SRCS})
       string (FIND ${TMP_PATH} ${EXCLUDE_DIR} EXCLUDE_DIR_FOUND)
       if (NOT ${EXCLUDE_DIR_FOUND} EQUAL -1)
@@ -140,6 +151,12 @@ if(BUILD_ACHIEVEMENTS)
     add_dependencies(${LIBRARY_NAME} Achievements)
 endif()
 
+if(BUILD_HARDCORE)
+    include_directories(${CMAKE_SOURCE_DIR}/src/modules/Hardcore/src)
+	target_link_libraries(${LIBRARY_NAME} PUBLIC Hardcore)
+    add_dependencies(${LIBRARY_NAME} Hardcore)
+endif()
+
 if(UNIX)
   # Both systems don't have libdl and don't need them
   if (NOT (CMAKE_SYSTEM_NAME STREQUAL "FreeBSD" OR CMAKE_SYSTEM_NAME STREQUAL "NetBSD"))
@@ -177,10 +194,16 @@ if (BUILD_IMMERSIVE)
   add_definitions(-DENABLE_IMMERSIVE)
 endif()
 
-# Define Achievements ENABLE_ACHIEVEMENTS if need
+# Define ENABLE_ACHIEVEMENTS if need
 if (BUILD_ACHIEVEMENTS)
   add_definitions(-DENABLE_ACHIEVEMENTS)
 endif()
+
+# Define ENABLE_HARDCORE if need
+if (BUILD_HARDCORE)
+  add_definitions(-DENABLE_HARDCORE)
+endif()
+
 
 if (MSVC)
   set_target_properties(${LIBRARY_NAME} PROPERTIES PROJECT_LABEL "Game")
