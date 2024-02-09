@@ -101,6 +101,11 @@ void WorldSession::HandleQuestgiverHelloOpcode(WorldPacket& recv_data)
     if (uint32 pauseTimer = pCreature->GetInteractionPauseTimer())
         pCreature->GetMotionMaster()->PauseWaypoints(pauseTimer);
 
+#ifdef ENABLE_TRANSMOG
+    if (sTransmogMgr.OnPlayerGossipHello(_player, pCreature))
+        return;
+#endif
+
     if (sScriptDevAIMgr.OnGossipHello(_player, pCreature))
         return;
 
