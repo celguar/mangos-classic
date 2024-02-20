@@ -106,6 +106,11 @@ void WorldSession::HandleQuestgiverHelloOpcode(WorldPacket& recv_data)
         return;
 #endif
 
+#ifdef ENABLE_DUALSPEC
+    if (sDualSpecMgr.OnPlayerGossipHello(_player, pCreature))
+        return;
+#endif
+
     if (sScriptDevAIMgr.OnGossipHello(_player, pCreature))
         return;
 
