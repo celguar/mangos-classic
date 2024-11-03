@@ -92,14 +92,14 @@ bool WorldSessionFilter::Process(WorldPacket const& packet) const
 }
 
 /// WorldSession constructor
-WorldSession::WorldSession(uint32 id, WorldSocket* sock, AccountTypes sec, time_t mute_time, LocaleConstant locale, std::string accountName, uint32 accountFlags) :
+WorldSession::WorldSession(uint32 id, WorldSocket* sock, AccountTypes sec, time_t mute_time, LocaleConstant locale, std::string accountName, uint32 accountFlags, uint32 realmId) :
     m_muteTime(mute_time),
     _player(nullptr), m_socket(sock ? sock->shared_from_this() : nullptr), m_requestSocket(nullptr), m_sessionState(WORLD_SESSION_STATE_CREATED),
     _security(sec), _accountId(id), m_accountName(accountName), m_accountFlags(accountFlags),
     m_clientOS(CLIENT_OS_UNKNOWN), m_clientPlatform(CLIENT_PLATFORM_UNKNOWN), m_orderCounter(0),
     _logoutTime(0), m_afkTime(0), m_playerSave(true), m_inQueue(false), m_playerLoading(false), m_kickSession(false), m_playerLogout(false), m_playerRecentlyLogout(false),
     m_sessionDbcLocale(sWorld.GetAvailableDbcLocale(locale)), m_sessionDbLocaleIndex(sObjectMgr.GetStorageLocaleIndexFor(locale)),
-    m_latency(0), m_pingRoundTrip(0), m_clientTimeDelay(0), m_tutorialState(TUTORIALDATA_UNCHANGED)
+    m_latency(0), m_pingRoundTrip(0), m_clientTimeDelay(0), m_tutorialState(TUTORIALDATA_UNCHANGED), m_currentRealmId(realmId)
     {}
 
 /// WorldSession destructor
@@ -469,7 +469,7 @@ bool WorldSession::Update(uint32 diff)
             }
             
             if (m_inQueue)
-                SendAuthQueued();
+                return true;
             else
                 SendAuthOk();
 
@@ -1333,4 +1333,11 @@ void WorldSession::AfkStateChange(bool state)
 void WorldSession::HandleWardenDataOpcode(WorldPacket& recv_data)
 {
     m_anticheat->WardenPacket(recv_data);
+}
+
+void WorldSession::SetInQueue(bool state)
+{
+    m_inQueue = state;
+    if (state)
+        m_sessionState = WORLD_SESSION_STATE_CREATED;
 }
