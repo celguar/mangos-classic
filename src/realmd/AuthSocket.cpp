@@ -825,7 +825,6 @@ bool AuthSocket::_HandleReconnectProof()
             // Sending response
             *pkt << uint8(CMD_AUTH_RECONNECT_PROOF);
             *pkt << uint8(AUTH_LOGON_SUCCESS);
-            *pkt << uint16(0x00);                                // 2 bytes zeros
             self->Write((const char*)pkt->contents(), pkt->size(), [self, pkt](const boost::system::error_code& /*error*/, std::size_t /*written*/) {});
 
             // Set _status to authed!
