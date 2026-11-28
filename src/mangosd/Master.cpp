@@ -115,8 +115,9 @@ bool port_in_use(unsigned short port) {
 int Master::Run()
 {
     ///- Reserve the listening ports first, so that an instance which cannot open them stops before touching the PID file and the databases
-    std::unique_ptr<MaNGOS::AsyncListener<WorldSocket>> listener = MaNGOS::AsyncListener<WorldSocket>::Create(m_context,
-            sConfig.GetStringDefault("BindIP", "0.0.0.0"), sConfig.GetIntDefault("WorldServerPort", DEFAULT_WORLDSERVER_PORT));
+    std::string const bindIp = sConfig.GetStringDefault("BindIP", "0.0.0.0");
+    unsigned short const port = (unsigned short) sConfig.GetIntDefault("WorldServerPort", DEFAULT_WORLDSERVER_PORT);
+    std::unique_ptr<MaNGOS::AsyncListener<WorldSocket>> listener = MaNGOS::AsyncListener<WorldSocket>::Create(m_context, bindIp, port);
     if (!listener)
     {
         Log::WaitBeforeContinueIfNeed();

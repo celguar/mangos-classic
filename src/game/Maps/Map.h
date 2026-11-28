@@ -513,8 +513,6 @@ class Map : public GridRefManager<NGridType>
 
         uint32 GetLastMapUpdateTime() const { return _lastMapUpdate; }
 
-        uint32 GetLastMapUpdateTime() const { return _lastMapUpdate; }
-
     protected:
         MapEntry const* i_mapEntry;
         uint32 i_id;

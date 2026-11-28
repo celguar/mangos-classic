@@ -1336,6 +1336,13 @@ void WorldSession::HandleWardenDataOpcode(WorldPacket& recv_data)
     m_anticheat->WardenPacket(recv_data);
 }
 
+#ifdef ENABLE_PLAYERBOTS
+void WorldSession::SetNoAnticheat()
+{
+    m_anticheat.reset(new NullSessionAnticheat(this));
+}
+#endif
+
 void WorldSession::SetInQueue(bool state)
 {
     m_inQueue = state;

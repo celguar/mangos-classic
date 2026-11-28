@@ -409,6 +409,11 @@ SpellAuraHolder* CreateSpellAuraHolder(SpellEntry const* spellproto, Unit* targe
     return new SpellAuraHolder(spellproto, target, caster, castItemGuid, triggeredBy);
 }
 
+SpellAuraHolder* CreateSpellAuraHolder(SpellEntry const* spellproto, Unit* target, WorldObject* caster, Item* castItem, SpellEntry const* triggeredBy)
+{
+    return CreateSpellAuraHolder(spellproto, target, caster, castItem ? castItem->GetObjectGuid() : ObjectGuid(), triggeredBy);
+}
+
 void Aura::SetModifier(AuraType type, int32 amount, uint32 periodicTime, int32 miscValue)
 {
     m_modifier.m_auraname = type;

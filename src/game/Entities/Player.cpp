@@ -19785,7 +19785,8 @@ void Player::SetCanFly(bool enable)
 {
     if (enable)
     {
-        m_movementInfo.moveFlags = (MOVEFLAG_LEVITATING | MOVEFLAG_SWIMMING | MOVEFLAG_CAN_FLY | MOVEFLAG_FLYING);
+        // MOVEFLAG_FLYING was only an alias of levitating and has been folded into it upstream
+        m_movementInfo.moveFlags = (MOVEFLAG_LEVITATING | MOVEFLAG_SWIMMING | MOVEFLAG_CAN_FLY);
         //addUnitState(UNIT_STAT_FLYING_ALLOWED);
     }
     else
